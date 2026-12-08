@@ -1,0 +1,74 @@
+@model SignUpRequest
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = "Review Sign Up Request";
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="error">@TempData["Error"]</div>
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>Applicant</h3>
+        <span class="badge @(Model.Status == RequestStatus.Accepted ? "badge-paid" : Model.Status == RequestStatus.Rejected ? "badge-unpaid" : "badge-partial")">@Model.Status</span>
+    </div>
+    <div class="info-grid">
+        <div><small>Name</small><strong>@Model.FirstName @Model.MiddleName @Model.LastName</strong></div>
+        <div><small>Username</small><strong>@Model.Username</strong></div>
+        <div><small>Store Capital</small><strong>@Model.CapitalRange</strong></div>
+        <div><small>Submitted</small><strong>@Model.CreatedAt.ToString("MMM dd, yyyy h:mm tt")</strong></div>
+        <div><small>Terms Accepted</small><strong>@Model.TermsAcceptedAt.ToString("MMM dd, yyyy h:mm tt")</strong></div>
+        @if (Model.ReviewedAt != null)
+        {
+            <div><small>Reviewed</small><strong>@Model.ReviewedAt.Value.ToString("MMM dd, yyyy h:mm tt") by @Model.ReviewedBy</strong></div>
+        }
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Submitted Credentials</h3>
+    <div class="cred-grid">
+        @if (Model.BarangayClearanceFile != null)
+        {
+            <div class="cred-card">
+                <h4>Barangay Clearance</h4>
+                <a href="/Admin/Credential?file=@Model.BarangayClearanceFile" target="_blank">
+                    <img src="/Admin/Credential?file=@Model.BarangayClearanceFile" alt="Barangay Clearance" />
+                </a>
+            </div>
+        }
+        @if (Model.BirFile != null)
+        {
+            <div class="cred-card">
+                <h4>BIR Registration</h4>
+                <a href="/Admin/Credential?file=@Model.BirFile" target="_blank">
+                    <img src="/Admin/Credential?file=@Model.BirFile" alt="BIR Registration" />
+                </a>
+            </div>
+        }
+        @if (Model.MayorsPermitFile != null)
+        {
+            <div class="cred-card">
+                <h4>Mayor's Permit</h4>
+                <a href="/Admin/Credential?file=@Model.MayorsPermitFile" target="_blank">
+                    <img src="/Admin/Credential?file=@Model.MayorsPermitFile" alt="Mayor's Permit" />
+                </a>
+            </div>
+        }
+    </div>
+    <p class="hint-text">Click a picture to open it in full size.</p>
+</div>
+
+<div class="action-group review-actions">
+    @if (Model.Status == RequestStatus.Pending)
+    {
+        <form method="post" action="/Admin/AcceptSignUp">
+            <input type="hidden" name="id" value="@Model.RequestID" />
+            <button type="submit" class="action-btn action-edit">Accept</button>
+        </form>
+        <a class="action-btn action-delete" href="/Admin/RejectSignUpRequest/@Model.RequestID">Reject</a>
+    }
+    <a class="action-btn action-reset" href="/Admin/SignUpRequests">Back to Requests</a>
+</div>

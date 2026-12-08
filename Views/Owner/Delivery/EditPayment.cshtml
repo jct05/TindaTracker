@@ -1,0 +1,31 @@
+@model Payment
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = "Edit Payment";
+}
+
+<div class="panel form-panel">
+    <form method="post" action="/Delivery/SavePayment">
+        <input type="hidden" name="id" value="@Model.PaymentID" />
+
+        <label>Payment Date</label>
+        <input type="date" name="paymentDate" value="@Model.PaymentDate.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+
+        <label>Amount (₱)</label>
+        <input type="number" name="amount" value="@Model.Amount.ToString("0.00")" min="0.01" step="0.01" required />
+
+        <label>Method</label>
+        <select name="paymentMethod" required>
+            <option selected="@(Model.PaymentMethod == "Cash")">Cash</option>
+            <option selected="@(Model.PaymentMethod == "GCash")">GCash</option>
+        </select>
+
+        <label>Notes (optional)</label>
+        <input type="text" name="notes" value="@Model.Notes" />
+
+        <div class="form-buttons">
+            <button type="submit">Save</button>
+            <a class="btn-cancel" href="/Delivery/Details/@Model.DeliveryID">Cancel</a>
+        </div>
+    </form>
+</div>

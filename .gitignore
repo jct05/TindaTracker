@@ -1,0 +1,39 @@
+## Ignore Visual Studio / .NET build artifacts
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Pp]ublish/
+artifacts/
+
+## Ignore local dotnet-tools binary folder (keep .config/dotnet-tools.json if used)
+dotnet-tools/
+
+## Ignore Visual Studio cache & user-specific files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+## Ignore Rider / VS Code user settings
+.idea/
+.vscode/
+
+## Ignore local environment secrets & connection strings
+appsettings.Development.json
+secrets.json
+
+## Ignore user-uploaded business credentials stored on the server
+UploadedCredentials/
+
+## Ignore logs, temp files, and OS metadata
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+## Ignore test results
+[Tt]est[Rr]esult*/

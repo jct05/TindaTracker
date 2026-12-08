@@ -1,0 +1,39 @@
+@model TripProduct
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = "Edit Item";
+}
+
+<div class="panel form-panel">
+    <form method="post" action="/Trip/SaveItem">
+        <input type="hidden" name="id" value="@Model.TripProductID" />
+
+        <label>Product</label>
+        <input type="text" value="@(Model.Product != null ? Model.Product.Name : "")" readonly />
+
+        <label>Unit Type</label>
+        <select name="unitType" required>
+            <option selected="@(Model.UnitType == "piece")">piece</option>
+            <option selected="@(Model.UnitType == "pack")">pack</option>
+            <option selected="@(Model.UnitType == "box")">box</option>
+            <option selected="@(Model.UnitType == "sack")">sack</option>
+            <option selected="@(Model.UnitType == "bottle")">bottle</option>
+            <option selected="@(Model.UnitType == "sachet")">sachet</option>
+            <option selected="@(Model.UnitType == "can")">can</option>
+            <option selected="@(Model.UnitType == "dozen")">dozen</option>
+            <option selected="@(Model.UnitType == "bundle")">bundle</option>
+            <option selected="@(Model.UnitType == "kilo")">kilo</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" value="@Model.Quantity" min="1" required />
+
+        <label>Unit Cost (₱)</label>
+        <input type="number" name="unitCost" value="@Model.UnitCost.ToString("0.00")" min="0" step="0.01" required />
+
+        <div class="form-buttons">
+            <button type="submit">Save</button>
+            <a class="btn-cancel" href="/Trip/Details/@Model.TripID">Cancel</a>
+        </div>
+    </form>
+</div>

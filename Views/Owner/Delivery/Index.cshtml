@@ -1,0 +1,50 @@
+@model List<Delivery>
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = "Deliveries";
+    var totals = (Dictionary<int, decimal>)ViewBag.Totals;
+    var paids = (Dictionary<int, decimal>)ViewBag.Paids;
+    var statuses = (Dictionary<int, string>)ViewBag.Statuses;
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>All Deliveries</h3>
+        <a class="btn" href="/Delivery/Create">+ Add Delivery</a>
+    </div>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Invoice</th>
+            <th>Supplier</th>
+            <th>Total</th>
+            <th>Paid</th>
+            <th>Balance</th>
+            <th>Status</th>
+            <th class="actions-col">Actions</th>
+        </tr>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="8" class="empty-row">No deliveries yet.</td></tr>
+        }
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.DeliveryDate.ToString("MMM dd, yyyy")</td>
+                <td>@d.InvoiceNo</td>
+                <td>@(d.Supplier != null ? d.Supplier.Name : "")</td>
+                <td>₱@totals[d.DeliveryID].ToString("N2")</td>
+                <td>₱@paids[d.DeliveryID].ToString("N2")</td>
+                <td>₱@((totals[d.DeliveryID] - paids[d.DeliveryID]).ToString("N2"))</td>
+                <td><span class="badge badge-@statuses[d.DeliveryID].ToLower()">@statuses[d.DeliveryID]</span></td>
+                <td>
+                    <div class="action-group">
+                        <a class="action-btn action-reset" href="/Delivery/Details/@d.DeliveryID">Details</a>
+                        <a class="action-btn action-edit" href="/Delivery/Edit/@d.DeliveryID">Edit</a>
+                        <a class="action-btn action-delete" href="/Delivery/ConfirmDelete/@d.DeliveryID">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

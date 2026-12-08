@@ -1,0 +1,47 @@
+@model List<Product>
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = "Products";
+    var stock = (Dictionary<int, int>)ViewBag.Stock;
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>All Products</h3>
+        <a class="btn" href="/Product/Create">+ Add Product</a>
+    </div>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Unit</th>
+            <th>Quantity</th>
+            <th>Unit Cost</th>
+            <th>Category</th>
+            <th>Supplier</th>
+            <th>Perishable</th>
+            <th class="actions-col">Actions</th>
+        </tr>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="8" class="empty-row">No products yet.</td></tr>
+        }
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.UnitType</td>
+                <td>@stock[p.ProductID]</td>
+                <td>₱@p.UnitCost.ToString("N2")</td>
+                <td>@p.Category</td>
+                <td>@(p.Supplier != null ? p.Supplier.Name : "None")</td>
+                <td>@(p.IsPerishable ? "Yes" : "No")</td>
+                <td>
+                    <div class="action-group">
+                        <a class="action-btn action-edit" href="/Product/Edit/@p.ProductID">Edit</a>
+                        <a class="action-btn action-delete" href="/Product/ConfirmDelete/@p.ProductID">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

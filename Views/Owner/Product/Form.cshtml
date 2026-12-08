@@ -1,0 +1,77 @@
+@model Product
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = Model.ProductID == 0 ? "Add Product" : "Edit Product";
+    var suppliers = (List<Supplier>)ViewBag.Suppliers;
+}
+
+<div class="panel form-panel">
+    <form method="post" action="/Product/Save">
+        <input type="hidden" name="id" value="@Model.ProductID" />
+
+        <label>Name</label>
+        <input type="text" name="name" value="@Model.Name" maxlength="45" placeholder="e.g. Piattos" required />
+
+        <label>Unit Type</label>
+        <select name="unitType" required>
+            <option value="" disabled selected hidden>Select a Unit Type</option>
+            <option selected="@(Model.UnitType == "piece")">piece</option>
+            <option selected="@(Model.UnitType == "pack")">pack</option>
+            <option selected="@(Model.UnitType == "box")">box</option>
+            <option selected="@(Model.UnitType == "sack")">sack</option>
+            <option selected="@(Model.UnitType == "bottle")">bottle</option>
+            <option selected="@(Model.UnitType == "sachet")">sachet</option>
+            <option selected="@(Model.UnitType == "can")">can</option>
+            <option selected="@(Model.UnitType == "dozen")">dozen</option>
+            <option selected="@(Model.UnitType == "bundle")">bundle</option>
+            <option selected="@(Model.UnitType == "kilo")">kilo</option>
+        </select>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="" disabled selected hidden>Select a Category</option>
+            <option selected="@(Model.Category == "Beverages")">Beverages</option>
+            <option selected="@(Model.Category == "Snacks")">Snacks</option>
+            <option selected="@(Model.Category == "Candies")">Candies</option>
+            <option selected="@(Model.Category == "Canned Goods")">Canned Goods</option>
+            <option selected="@(Model.Category == "Instant Noodles")">Instant Noodles</option>
+            <option selected="@(Model.Category == "Condiments")">Condiments</option>
+            <option selected="@(Model.Category == "Rice and Grains")">Rice and Grains</option>
+            <option selected="@(Model.Category == "Dairy")">Dairy</option>
+            <option selected="@(Model.Category == "Bread and Bakery")">Bread and Bakery</option>
+            <option selected="@(Model.Category == "Frozen Goods")">Frozen Goods</option>
+            <option selected="@(Model.Category == "Cigarettes")">Cigarettes</option>
+            <option selected="@(Model.Category == "Personal Care")">Personal Care</option>
+            <option selected="@(Model.Category == "Household Supplies")">Household Supplies</option>
+            <option selected="@(Model.Category == "School Supplies")">School Supplies</option>
+            <option selected="@(Model.Category == "Others")">Others</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" value="@(Model.ProductID == 0 ? "" : ViewBag.Stock.ToString())" min="0"
+               placeholder="e.g. 20" required />
+
+        <label>Unit Cost (₱)</label>
+        <input type="number" name="unitCost" value="@(Model.ProductID == 0 ? "" : Model.UnitCost.ToString("0.00"))"
+               min="0" step="0.01" placeholder="e.g. 15.00" required />
+
+        <label>Supplier (optional)</label>
+        <select name="supplierID">
+            <option value="">None</option>
+            @foreach (var s in suppliers)
+            {
+                <option value="@s.SupplierID" selected="@(Model.SupplierID == s.SupplierID)">@s.Name</option>
+            }
+        </select>
+
+        <div class="check-row">
+            <input type="checkbox" id="isPerishable" name="isPerishable" value="true" checked="@Model.IsPerishable" />
+            <label for="isPerishable">Perishable</label>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit">Save</button>
+            <a class="btn-cancel" href="/Product/Index">Cancel</a>
+        </div>
+    </form>
+</div>

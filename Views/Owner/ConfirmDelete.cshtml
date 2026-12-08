@@ -1,0 +1,19 @@
+@{
+    Layout = "_OwnerLayout";
+    var details = (List<string>)ViewBag.Details;
+}
+
+<div class="panel form-panel">
+    <h3>@ViewBag.Title</h3>
+    <p>@ViewBag.Message</p>
+    @foreach (var line in details)
+    {
+        <p>@line</p>
+    }
+    <form method="post" action="@ViewBag.PostUrl">
+        <div class="form-buttons">
+            <button type="submit" class="action-btn action-delete">@ViewBag.ButtonText</button>
+            <a class="btn-cancel" href="@ViewBag.CancelUrl">Cancel</a>
+        </div>
+    </form>
+</div>

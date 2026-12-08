@@ -1,0 +1,31 @@
+@model Delivery
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = Model.DeliveryID == 0 ? "Add Delivery" : "Edit Delivery";
+    var suppliers = (List<Supplier>)ViewBag.Suppliers;
+}
+
+<div class="panel form-panel">
+    <form method="post" action="/Delivery/Save">
+        <input type="hidden" name="id" value="@Model.DeliveryID" />
+
+        <label>Supplier</label>
+        <select name="supplierID" required>
+            @foreach (var s in suppliers)
+            {
+                <option value="@s.SupplierID" selected="@(Model.SupplierID == s.SupplierID)">@s.Name</option>
+            }
+        </select>
+
+        <label>Delivery Date</label>
+        <input type="date" name="deliveryDate" value="@Model.DeliveryDate.ToString("yyyy-MM-dd")" required />
+
+        <label>Invoice No.</label>
+        <input type="text" name="invoiceNo" value="@Model.InvoiceNo" maxlength="225" required />
+
+        <div class="form-buttons">
+            <button type="submit">Save</button>
+            <a class="btn-cancel" href="/Delivery/Index">Cancel</a>
+        </div>
+    </form>
+</div>

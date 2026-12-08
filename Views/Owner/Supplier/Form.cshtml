@@ -1,0 +1,25 @@
+@model Supplier
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = Model.SupplierID == 0 ? "Add Supplier" : "Edit Supplier";
+}
+
+<div class="panel form-panel">
+    <form method="post" action="/Supplier/Save">
+        <input type="hidden" name="id" value="@Model.SupplierID" />
+
+        <label>Name</label>
+        <input type="text" name="name" value="@Model.Name" maxlength="100" required />
+
+        <label>Contact Number</label>
+        <input type="text" name="contactNumber" value="@Model.ContactNumber" maxlength="20" />
+
+        <label>Notes</label>
+        <textarea name="notes" maxlength="255">@Model.Notes</textarea>
+
+        <div class="form-buttons">
+            <button type="submit">Save</button>
+            <a class="btn-cancel" href="/Supplier/Index">Cancel</a>
+        </div>
+    </form>
+</div>

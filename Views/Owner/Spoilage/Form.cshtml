@@ -1,0 +1,58 @@
+@model SpoilageRecord
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = Model.SpoilageID == 0 ? "Add Spoilage Record" : "Edit Spoilage Record";
+    string category = ViewBag.Category;
+    string unit = ViewBag.Unit;
+    decimal unitCost = ViewBag.UnitCost;
+    int available = ViewBag.Available;
+}
+
+<div class="panel form-panel">
+    <form method="post" action="/Spoilage/Save">
+        <input type="hidden" name="id" value="@Model.SpoilageID" />
+
+        <label>Product (perishable only)</label>
+        @if (Model.SpoilageID == 0)
+        {
+            var products = (List<Product>)ViewBag.Products;
+            <select name="productID" onchange="location.href='/Spoilage/Create?productID=' + this.value">
+                @foreach (var p in products)
+                {
+                    <option value="@p.ProductID" selected="@(Model.ProductID == p.ProductID)">@p.Name</option>
+                }
+            </select>
+        }
+        else
+        {
+            <input type="text" value="@ViewBag.ProductName" readonly />
+            <input type="hidden" name="productID" value="@Model.ProductID" />
+        }
+
+        <label>Category</label>
+        <input type="text" value="@category" readonly />
+
+        <label>Unit Type</label>
+        <input type="text" value="@unit" readonly />
+
+        <label>Unit Cost (₱)</label>
+        <input type="text" value="@unitCost.ToString("N2")" readonly />
+
+        <label>Available Stock</label>
+        <input type="text" value="@available" readonly />
+
+        <label>Date Discarded</label>
+        <input type="date" name="dateDiscarded" value="@Model.DateDiscarded.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" value="@(Model.Quantity == 0 ? "" : Model.Quantity.ToString())" min="1" max="@available" required />
+
+        <label>Reason (optional)</label>
+        <input type="text" name="reason" value="@Model.Reason" maxlength="45" placeholder="e.g. Moldy" />
+
+        <div class="form-buttons">
+            <button type="submit">Save</button>
+            <a class="btn-cancel" href="/Spoilage/Index">Cancel</a>
+        </div>
+    </form>
+</div>

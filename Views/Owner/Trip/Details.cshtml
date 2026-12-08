@@ -1,0 +1,115 @@
+@model RestockingTrip
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = "Trip Details";
+    var items = (List<TripProduct>)ViewBag.Items;
+    var products = (List<Product>)ViewBag.Products;
+    decimal itemsTotal = ViewBag.ItemsTotal;
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>@Model.Destination - @Model.TripDate.ToString("MMM dd, yyyy")</h3>
+        <a class="btn" href="/Trip/Index">Back</a>
+    </div>
+    <div class="info-grid">
+        <div><small>Items Total</small><strong>₱@itemsTotal.ToString("N2")</strong></div>
+        <div><small>Travel Cost</small><strong>₱@Model.TravelCost.ToString("N2")</strong></div>
+        <div><small>Grand Total</small><strong>₱@((itemsTotal + Model.TravelCost).ToString("N2"))</strong></div>
+        <div><small>Note</small><strong>@(string.IsNullOrEmpty(Model.Note) ? "-" : Model.Note)</strong></div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Items Bought</h3>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Unit</th>
+            <th>Category</th>
+            <th>Perishable</th>
+            <th>Quantity</th>
+            <th>Unit Cost</th>
+            <th>Subtotal</th>
+            <th class="actions-col">Actions</th>
+        </tr>
+        @if (items.Count == 0)
+        {
+            <tr>
+                <td colspan="8" class="empty-row">No items yet. Add one below.</td>
+            </tr>
+        }
+        @foreach (var i in items)
+        {
+            <tr>
+                <td>@(i.Product != null ? i.Product.Name : "")</td>
+                <td>@i.UnitType</td>
+                <td>@(i.Product != null ? i.Product.Category : "")</td>
+                <td>@(i.Product != null && i.Product.IsPerishable ? "Yes" : "No")</td>
+                <td>@i.Quantity</td>
+                <td>₱@i.UnitCost.ToString("N2")</td>
+                <td>₱@((i.Quantity * i.UnitCost).ToString("N2"))</td>
+                <td>
+                    <div class="action-group">
+                        <a class="action-btn action-edit" href="/Trip/EditItem/@i.TripProductID">Edit</a>
+                        <a class="action-btn action-delete" href="/Trip/ConfirmDeleteItem/@i.TripProductID">Remove</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+
+    <style>
+            input[list]::-webkit-calendar-picker-indicator {
+                display: none !important;
+            }
+    </style>
+    <form method="post" action="/Trip/AddItem" class="inline-form">
+        <input type="hidden" name="tripID" value="@Model.TripID" />
+        <input type="text" name="productName" list="productNames" maxlength="45" placeholder="Product name"
+               autocomplete="off" required />
+        <datalist id="productNames">
+            @foreach (var p in products)
+            {
+                <option value="@p.Name"></option>
+            }
+        </datalist>
+        <select name="category" required>
+            <option value="" disabled selected hidden>Select a Category</option>
+            <option>Beverages</option>
+            <option>Snacks</option>
+            <option>Candies</option>
+            <option>Canned Goods</option>
+            <option>Instant Noodles</option>
+            <option>Condiments</option>
+            <option>Rice and Grains</option>
+            <option>Dairy</option>
+            <option>Bread and Bakery</option>
+            <option>Frozen Goods</option>
+            <option>Cigarettes</option>
+            <option>Personal Care</option>
+            <option>Household Supplies</option>
+            <option>School Supplies</option>
+            <option>Others</option>
+        </select>
+        <select name="unitType" required>
+            <option value="" disabled selected hidden>Select a Unit Type</option>
+            <option>piece</option>
+            <option>pack</option>
+            <option>box</option>
+            <option>sack</option>
+            <option>bottle</option>
+            <option>sachet</option>
+            <option>can</option>
+            <option>dozen</option>
+            <option>bundle</option>
+            <option>kilo</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:6px;white-space:nowrap">
+            <input type="checkbox" name="isPerishable" value="true" style="width:auto" /> Perishable
+        </label>
+        <input type="number" name="quantity" min="1" placeholder="Qty" style="width:90px" required />
+        <input type="number" name="unitCost" min="0" step="0.01" placeholder="Unit cost" style="width:130px" required />
+        <button type="submit">Add Item</button>
+    </form>
+</div>

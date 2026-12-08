@@ -1,0 +1,34 @@
+@model SignUpRequest
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = "Reject Sign Up Request";
+}
+
+<div class="panel form-panel">
+    <h3>Reject Sign Up Request</h3>
+    <p>Are you sure you want to reject this sign up request? Please state the reason below.</p>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+
+    <div class="reject-summary">
+        <p><strong>Name:</strong> @Model.FirstName @Model.MiddleName @Model.LastName</p>
+        <p><strong>Username:</strong> @Model.Username</p>
+        <p><strong>Store Capital:</strong> @Model.CapitalRange</p>
+        <p><strong>Documents:</strong> @Model.DocumentsText()</p>
+    </div>
+
+    <form method="post" asp-controller="Admin" asp-action="RejectSignUp">
+        <input type="hidden" name="id" value="@Model.RequestID" />
+
+        <label for="reason">Rejection Reason</label>
+        <textarea id="reason" name="reason" maxlength="200" placeholder="e.g., Blurry document or missing required permit" required></textarea>
+
+        <div class="form-buttons">
+            <a class="btn-cancel" href="/Admin/ViewSignUpRequest/@Model.RequestID">Cancel</a>
+            <button type="submit" class="btn-danger">Confirm Reject</button>
+        </div>
+    </form>
+</div>

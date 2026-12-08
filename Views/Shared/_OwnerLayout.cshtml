@@ -1,0 +1,98 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var first = Context.Session.GetString("FirstName") ?? "Owner";
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TindaTracker - @ViewBag.Title</title>
+    <link rel="icon" type="image/x-icon" href="~/market.ico?v=2" />
+    <link rel="stylesheet" href="~/css/admin.css?v=2" />
+</head>
+
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">TindaTracker</div>
+
+            <div class="profile">
+                <div class="avatar">@first.Substring(0, 1).ToUpper()</div>
+                <div>
+                    <div class="pname">@first</div>
+                    <div class="prole">Store Owner</div>
+                </div>
+            </div>
+
+            <nav>
+                <a href="/Owner/Dashboard" class="@(controller == "Owner" && action == "Dashboard" ? "active" : "")">Dashboard</a>
+                <a href="/Supplier/Index" class="@(controller == "Supplier" ? "active" : "")">Suppliers</a>
+                <a href="/Product/Index" class="@(controller == "Product" ? "active" : "")">Products</a>
+                <a href="/Trip/Index" class="@(controller == "Trip" ? "active" : "")">Restocking Trips</a>
+                <a href="/Delivery/Index" class="@(controller == "Delivery" ? "active" : "")">Deliveries</a>
+                <a href="/Spoilage/Index" class="@(controller == "Spoilage" ? "active" : "")">Spoilage</a>
+            </nav>
+
+            <a class="logout" href="/Account/Logout" id="logoutLink">Logout</a>
+        </aside>
+
+        <main class="main">
+            <div class="page-title">
+                <span class="title-icon"></span>
+                <h2>@ViewBag.Title</h2>
+            </div>
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="error">@TempData["Error"]</div>
+            }
+            @if (TempData["Success"] != null)
+            {
+                <div class="success">@TempData["Success"]</div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="logout-modal-overlay" style="display: none;">
+        <div class="logout-modal-card">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" id="cancelLogoutBtn" class="btn-cancel">Cancel</button>
+                <a href="/Account/Logout" class="btn-confirm-logout">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const logoutLink = document.getElementById('logoutLink');
+        const logoutModal = document.getElementById('logoutModal');
+        const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+
+        if (logoutLink && logoutModal) {
+            logoutLink.addEventListener('click', function (e) {
+                e.preventDefault();
+                logoutModal.style.display = 'flex';
+            });
+
+            cancelLogoutBtn.addEventListener('click', function () {
+                logoutModal.style.display = 'none';
+            });
+
+            logoutModal.addEventListener('click', function (e) {
+                if (e.target === logoutModal) {
+                    logoutModal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    <script src="~/js/site.js?v=2"></script>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+@model OwnerDashboard
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="filter-row">
+    <a href="/Owner/Dashboard?period=week" class="filter-btn @(Model.Period == "week" ? "active" : "")">This Week</a>
+    <a href="/Owner/Dashboard?period=month" class="filter-btn @(Model.Period == "month" ? "active" : "")">This Month</a>
+    <a href="/Owner/Dashboard?period=all" class="filter-btn @(Model.Period == "all" ? "active" : "")">All Time</a>
+</div>
+
+<div class="stat-row stat-row-4">
+    <div class="stat-card grad1">
+        <p>Restocking Spend</p>
+        <h1>₱@Model.RestockingSpend.ToString("N2")</h1>
+        <small>Items + travel cost</small>
+    </div>
+    <div class="stat-card grad2">
+        <p>Payments to Suppliers</p>
+        <h1>₱@Model.PaymentsMade.ToString("N2")</h1>
+        <small>Paid in this period</small>
+    </div>
+    <div class="stat-card grad3">
+        <p>Unpaid Supplier Debt</p>
+        <h1>₱@Model.TotalDebt.ToString("N2")</h1>
+        <small>Current balance owed</small>
+    </div>
+    <div class="stat-card grad4">
+        <p>Spoilage Loss</p>
+        <h1>₱@Model.SpoilageLoss.ToString("N2")</h1>
+        <small>Discarded items</small>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Unpaid Balance per Supplier</h3>
+    <div class="chart-box"><canvas id="debtChart"></canvas></div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>Recent Deliveries</h3>
+        <a class="btn" href="/Delivery/Index">View All</a>
+    </div>
+    <table>
+        <tr>
+            <th>Invoice</th>
+            <th>Supplier</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Paid</th>
+            <th>Status</th>
+        </tr>
+        @if (Model.RecentDeliveries.Count == 0)
+        {
+            <tr><td colspan="6" class="empty-row">No deliveries in this period.</td></tr>
+        }
+        @foreach (var d in Model.RecentDeliveries)
+        {
+            <tr>
+                <td>@d.InvoiceNo</td>
+                <td>@d.SupplierName</td>
+                <td>@d.DeliveryDate.ToString("MMM dd, yyyy")</td>
+                <td>₱@d.Total.ToString("N2")</td>
+                <td>₱@d.Paid.ToString("N2")</td>
+                <td><span class="badge badge-@d.Status.ToLower()">@d.Status</span></td>
+            </tr>
+        }
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById('debtChart'), {
+        type: 'bar',
+        data: {
+            labels: @Json.Serialize(Model.SupplierNames),
+            datasets: [{
+                label: 'Unpaid Balance (₱)',
+                data: @Json.Serialize(Model.SupplierBalances),
+                backgroundColor: '#0E7490',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>

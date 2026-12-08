@@ -1,0 +1,28 @@
+@model RestockingTrip
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = Model.TripID == 0 ? "Add Restocking Trip" : "Edit Restocking Trip";
+}
+
+<div class="panel form-panel">
+    <form method="post" action="/Trip/Save">
+        <input type="hidden" name="id" value="@Model.TripID" />
+
+        <label>Trip Date</label>
+        <input type="date" name="tripDate" value="@Model.TripDate.ToString("yyyy-MM-dd")" required />
+
+        <label>Destination</label>
+        <input type="text" name="destination" value="@Model.Destination" maxlength="45" placeholder="e.g. Nuciti" required />
+
+        <label>Travel Cost (₱)</label>
+        <input type="number" name="travelCost" value="@Model.TravelCost" step="0.01" min="0" required />
+
+        <label>Note (optional)</label>
+        <textarea name="note">@Model.Note</textarea>
+
+        <div class="form-buttons">
+            <button type="submit">Save</button>
+            <a class="btn-cancel" href="/Trip/Index">Cancel</a>
+        </div>
+    </form>
+</div>

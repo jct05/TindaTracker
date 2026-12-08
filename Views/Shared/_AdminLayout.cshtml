@@ -1,0 +1,90 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var first = Context.Session.GetString("FirstName") ?? "Admin";
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TindaTracker - @ViewBag.Title</title>
+    <link rel="icon" type="image/x-icon" href="~/market.ico?v=2" />
+    <link rel="stylesheet" href="~/css/admin.css?v=2" />
+</head>
+
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">TindaTracker</div>
+
+            <div class="profile">
+                <div class="avatar">@first.Substring(0, 1).ToUpper()</div>
+                <div>
+                    <div class="pname">@first</div>
+                    <div class="prole">System Administrator</div>
+                </div>
+            </div>
+
+            <nav>
+                <a href="/Admin/Dashboard" class="@(action == "Dashboard" ? "active" : "")">Dashboard</a>
+                <a href="/Admin/SignUpRequests" class="@(action == "SignUpRequests" || action == "ViewSignUpRequest" || action == "RejectSignUpRequest" ? "active" : "")">Sign Up Requests</a>
+                <a href="/Admin/ActivityLogs" class="@(action == "ActivityLogs" ? "active" : "")">Activity Logs</a>
+                <a href="/Admin/OwnerAccounts"
+                   class="@(action == "OwnerAccounts" || action == "CreateOwnerAccount" || action == "EditOwnerAccount" || action == "ResetPassword" || action == "DeleteOwnerAccount" ? "active" : "")">Owner
+                    Accounts</a>
+                <a href="/Admin/ChangePassword" class="@(action == "ChangePassword" ? "active" : "")">Change
+                    Password</a>
+            </nav>
+
+            <a class="logout" href="/Account/Logout" id="logoutLink">Logout</a>
+        </aside>
+
+        <main class="main">
+            <div class="page-title">
+                <span class="title-icon"></span>
+                <h2>@ViewBag.Title</h2>
+            </div>
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="logout-modal-overlay" style="display: none;">
+        <div class="logout-modal-card">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to log out?</p>
+            <div class="logout-modal-buttons">
+                <button type="button" id="cancelLogoutBtn" class="btn-cancel">Cancel</button>
+                <a href="/Account/Logout" class="btn-confirm-logout">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const logoutLink = document.getElementById('logoutLink');
+        const logoutModal = document.getElementById('logoutModal');
+        const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+
+        if (logoutLink && logoutModal) {
+            logoutLink.addEventListener('click', function (e) {
+                e.preventDefault(); // Stop normal redirection
+                logoutModal.style.display = 'flex'; // Show modal
+            });
+
+            cancelLogoutBtn.addEventListener('click', function () {
+                logoutModal.style.display = 'none'; // Hide modal
+            });
+
+            logoutModal.addEventListener('click', function (e) {
+                if (e.target === logoutModal) {
+                    logoutModal.style.display = 'none'; // Hide if clicked outside card
+                }
+            });
+        }
+    </script>
+    <script src="~/js/site.js?v=2"></script>
+</body>
+
+</html>

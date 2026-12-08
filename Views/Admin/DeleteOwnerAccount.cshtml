@@ -1,0 +1,24 @@
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = "Delete Owner Account";
+}
+
+<div class="panel form-panel">
+    <h3>Deactivate Store Owner Account</h3>
+    <p>Are you sure you want to deactivate this account? The owner will not be able to log in, but their records are kept. You can activate it again anytime.</p>
+
+    <div style="background: #F9FAFB; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #E5E7EB;">
+        <p><strong>Username:</strong> @Model.Username</p>
+        <p><strong>Name:</strong> @Model.FirstName @Model.LastName</p>
+        <p><strong>Role:</strong> @Model.Role</p>
+    </div>
+
+    <form method="post" asp-controller="Admin" asp-action="DeleteOwnerAccountConfirmed">
+        <input type="hidden" name="id" value="@Model.UserID" />
+
+        <div class="form-buttons">
+            <a class="btn-cancel" href="/Admin/OwnerAccounts">Cancel</a>
+            <button type="submit" style="background-color: #DC2626; color: white;">Confirm Deactivate</button>
+        </div>
+    </form>
+</div>

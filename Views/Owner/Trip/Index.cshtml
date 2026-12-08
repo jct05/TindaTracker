@@ -1,0 +1,44 @@
+@model List<RestockingTrip>
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = "Restocking Trips";
+    var itemTotals = (Dictionary<int, decimal>)ViewBag.ItemTotals;
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>All Trips</h3>
+        <a class="btn" href="/Trip/Create">+ Add Trip</a>
+    </div>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Destination</th>
+            <th>Items Total</th>
+            <th>Travel Cost</th>
+            <th>Grand Total</th>
+            <th class="actions-col">Actions</th>
+        </tr>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="6" class="empty-row">No trips yet.</td></tr>
+        }
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.TripDate.ToString("MMM dd, yyyy")</td>
+                <td>@t.Destination</td>
+                <td>₱@itemTotals[t.TripID].ToString("N2")</td>
+                <td>₱@t.TravelCost.ToString("N2")</td>
+                <td>₱@((itemTotals[t.TripID] + t.TravelCost).ToString("N2"))</td>
+                <td>
+                    <div class="action-group">
+                        <a class="action-btn action-reset" href="/Trip/Details/@t.TripID">Details</a>
+                        <a class="action-btn action-edit" href="/Trip/Edit/@t.TripID">Edit</a>
+                        <a class="action-btn action-delete" href="/Trip/ConfirmDelete/@t.TripID">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

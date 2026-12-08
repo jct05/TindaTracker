@@ -1,0 +1,49 @@
+@model List<SpoilageRecord>
+@{
+    Layout = "_OwnerLayout";
+    ViewBag.Title = "Spoilage";
+    decimal totalLoss = ViewBag.TotalLoss;
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>Spoilage Records - Total Loss: ₱@totalLoss.ToString("N2")</h3>
+        <a class="btn" href="/Spoilage/Create">+ Add Record</a>
+    </div>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Unit</th>
+            <th>Quantity</th>
+            <th>Unit Cost</th>
+            <th>Loss</th>
+            <th>Reason</th>
+            <th class="actions-col">Actions</th>
+        </tr>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="9" class="empty-row">No spoilage records yet.</td></tr>
+        }
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.DateDiscarded.ToString("MMM dd, yyyy")</td>
+                <td>@(r.Product != null ? r.Product.Name : "")</td>
+                <td>@(r.Product != null ? r.Product.Category : "")</td>
+                <td>@r.UnitType</td>
+                <td>@r.Quantity</td>
+                <td>₱@r.UnitCost.ToString("N2")</td>
+                <td>₱@((r.Quantity * r.UnitCost).ToString("N2"))</td>
+                <td>@r.Reason</td>
+                <td>
+                    <div class="action-group">
+                        <a class="action-btn action-edit" href="/Spoilage/Edit/@r.SpoilageID">Edit</a>
+                        <a class="action-btn action-delete" href="/Spoilage/ConfirmDelete/@r.SpoilageID">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

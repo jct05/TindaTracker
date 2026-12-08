@@ -1,0 +1,154 @@
+@model List<ActivityLog>
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = "Dashboard";
+
+    var dayLabels = (List<string>)ViewBag.DayLabels;
+    var loginCounts = (List<int>)ViewBag.LoginCounts;
+    var donutData = (List<int>)ViewBag.DonutData;
+    var pending = (List<SignUpRequest>)ViewBag.PendingRequests;
+}
+
+<div class="stat-row">
+    <div class="stat-card grad1">
+        <p>Active Store Owners</p>
+        <h1>@ViewBag.ActiveOwners</h1>
+        <small>Accounts that can log in</small>
+    </div>
+    <div class="stat-card grad2">
+        <p>Inactive Store Owners</p>
+        <h1>@ViewBag.InactiveOwners</h1>
+        <small>Deactivated accounts</small>
+    </div>
+    <div class="stat-card grad3">
+        <p>Error Rate</p>
+        <h1>@ViewBag.ErrorRate%</h1>
+        <small>@ViewBag.ErrorCount of @ViewBag.TotalActivities activities were failed logins or errors</small>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>Pending Sign Up Requests (@pending.Count)</h3>
+        <a class="btn" href="/Admin/SignUpRequests">View All Requests</a>
+    </div>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Store Capital</th>
+            <th>Documents</th>
+            <th>Submitted</th>
+            <th class="actions-col">Action</th>
+        </tr>
+        @if (pending.Count == 0)
+        {
+            <tr><td colspan="6" class="empty-row">No pending requests.</td></tr>
+        }
+        @foreach (var r in pending)
+        {
+            <tr>
+                <td>@r.FirstName @r.LastName</td>
+                <td>@r.Username</td>
+                <td>@r.CapitalRange</td>
+                <td>@r.DocumentsText()</td>
+                <td>@r.CreatedAt.ToString("MMM dd, h:mm tt")</td>
+                <td class="actions-col">
+                    <a class="action-btn action-edit" href="/Admin/ViewSignUpRequest/@r.RequestID">Review</a>
+                </td>
+            </tr>
+        }
+    </table>
+</div>
+
+<div class="panel">
+    <h3>Server Resources</h3>
+    <p style="margin: 14px 0 6px;"><strong>RAM</strong> &mdash; @ViewBag.RamUsed MB used by the app of @ViewBag.RamTotal MB (@ViewBag.RamPercent%)</p>
+    <div style="background:#E5E7EB; border-radius:6px; height:14px; overflow:hidden;">
+        <div style="background:#0E7490; height:100%; width:@(ViewBag.RamPercent)%;"></div>
+    </div>
+    <p style="margin: 18px 0 6px;"><strong>Storage</strong> &mdash; @ViewBag.DiskUsed GB used of @ViewBag.DiskTotal GB (@ViewBag.DiskPercent%)</p>
+    <div style="background:#E5E7EB; border-radius:6px; height:14px; overflow:hidden;">
+        <div style="background:#1E1B4B; height:100%; width:@(ViewBag.DiskPercent)%;"></div>
+    </div>
+</div>
+
+<div class="chart-row">
+    <div class="panel">
+        <h3>Logins in the Last 7 Days</h3>
+        <div class="chart-box"><canvas id="loginChart"></canvas></div>
+    </div>
+    <div class="panel">
+        <h3>Activity Breakdown</h3>
+        <div class="chart-box"><canvas id="actionChart"></canvas></div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>Recent Activity</h3>
+        <a class="btn" href="/Admin/ActivityLogs">View All</a>
+    </div>
+    <table>
+        <tr>
+            <th>User</th>
+            <th>Action</th>
+            <th>Details</th>
+            <th>Time</th>
+        </tr>
+        @foreach (var log in Model)
+        {
+            <tr>
+                <td>@log.Username</td>
+                <td><span class="badge">@log.Action</span></td>
+                <td>@log.Description</td>
+                <td>@log.CreatedAt.ToString("MMM dd, h:mm tt")</td>
+            </tr>
+        }
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById('loginChart'), {
+        type: 'line',
+        data: {
+            labels: @Json.Serialize(dayLabels),
+            datasets: [{
+                label: 'Logins',
+                data: @Json.Serialize(loginCounts),
+                borderColor: '#0E7490',
+                backgroundColor: 'rgba(14, 116, 144, 0.15)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.35,
+                pointRadius: 5,
+                pointBackgroundColor: '#0E7490'
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, ticks: { precision: 0 } }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('actionChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Logins', 'Logouts', 'Errors', 'Account Actions'],
+            datasets: [{
+                data: @Json.Serialize(donutData),
+                backgroundColor: ['#0E7490', '#1E1B4B', '#DC2626', '#2BB3CF']
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            cutout: '60%',
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+</script>

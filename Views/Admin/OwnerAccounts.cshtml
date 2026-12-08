@@ -1,0 +1,46 @@
+@model List<User>
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = "Owner Accounts";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>Store Owner Accounts</h3>
+        <a class="btn" href="/Admin/CreateOwnerAccount">+ Create Owner</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th class="actions-col">Actions</th>
+        </tr>
+        @foreach (var owner in Model)
+        {
+            <tr>
+                <td>@owner.Username</td>
+                <td>@owner.FirstName @owner.LastName</td>
+                <td>@(owner.IsActive ? "Active" : "Inactive")</td>
+                <td class="actions-col">
+                    <div class="action-group">
+                        <a class="action-btn action-edit" href="/Admin/EditOwnerAccount/@owner.UserID">Edit</a>
+                        <a class="action-btn action-reset" href="/Admin/ResetPassword/@owner.UserID">Reset Password</a>
+                        @if (owner.IsActive)
+                        {
+                            <a class="action-btn action-delete" href="/Admin/DeleteOwnerAccount/@owner.UserID">Deactivate</a>
+                        }
+                        else
+                        {
+                            <form method="post" action="/Admin/ActivateOwnerAccount" style="display:inline">
+                                <input type="hidden" name="id" value="@owner.UserID" />
+                                <button type="submit" class="action-btn action-edit">Activate</button>
+                            </form>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>
