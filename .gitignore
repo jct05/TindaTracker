@@ -6,7 +6,7 @@
 artifacts/
 
 ## Ignore local dotnet-tools binary folder (keep .config/dotnet-tools.json if used)
-dotnet-tools/
+.dotnet-tools/
 
 ## Ignore Visual Studio cache & user-specific files
 .vs/
