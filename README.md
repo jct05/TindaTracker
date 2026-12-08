@@ -59,6 +59,8 @@ To clearly define the system boundaries for project evaluation, TindaTracker cur
    Financial summaries, supplier balances, and activity logs are viewed as live interactive dashboards and tables inside the browser. Dedicated one-click PDF or Excel report export is not yet built in and is planned as a future enhancement.
 5. **Client-Side Anti-Inspect Limitations:**
    The global script disables right-click context menus and common DevTools keyboard shortcuts (`F12`, `Ctrl+Shift+I/J/C/K`, `Ctrl+U`), which deters casual inspection, but browser-level developer tools accessed via the browser's main menu cannot be blocked purely from client-side JavaScript.
+6. **Local Hosting & Single-Account-Per-Store Model:**
+   The system is built to run locally on a store owner/admin machine using a local MySQL database (`localhost`). It does not include cloud synchronization, automated off-site backups, or multi-staff/cashier sub-roles under one store owner account.
 
 ---
 
