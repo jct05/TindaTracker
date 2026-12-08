@@ -21,6 +21,9 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    db.Database.Migrate();
+
     //checks if the sysadmin alreaday exists so it doesnt duplicate every time evry launch
     if(!db.Users.Any(u => u.Role == Roles.SysAdmin))
     {
@@ -44,7 +47,12 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+else
+{
+    app.UseHttpsRedirection();
+}
+
+
 app.UseRouting();
 
 //usage of the session
